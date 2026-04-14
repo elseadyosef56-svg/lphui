@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libyan Technology X | LTX</title>
+    <meta name="description" content="Libyan Technology X (LTX) is a premium technology company offering advanced digital solutions, web development, systems, apps, and AI solutions.">
+    
+    <!-- Fonts: Inter for English, Tajawal for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons for Premium UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0f1a',
+                        darker: '#05080f',
+                        card: '#111827',
+                        primary: '#38bdf8',
+                        secondary: '#22d3ee',
+                        accent: '#818cf8'
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'premium-gradient': 'linear-gradient(135deg, rgba(56,189,248,0.1) 0%, rgba(10,15,26,1) 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Scrollbar */
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: #0a0f1a; 
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0f1a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Language Toggle Logic */
+        body.lang-en .ar-text { display: none !important; }
+        body.lang-ar .en-text { display: none !important; }
+        
+        body.lang-en { font-family: 'Inter', sans-serif; }
+        body.lang-ar { font-family: 'Tajawal', sans-serif; }
+
+        /* Premium UI Elements */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-nav {
+            background: rgba(10, 15, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            transform: scale(1.02);
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56,189,248,0.15) 0%, rgba(10,15,26,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Routing Views */
+        .view-section { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .view-section.active { display: block; opacity: 1; }
+        
+        /* Utility */
+        .text-gradient {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="lang-en relative antialiased transition-colors duration-300">
+
+    <!-- Ambient Background Effects -->
+    <div class="glow-orb top-[-100px] left-[-200px]"></div>
+    <div class="glow-orb bottom-[20%] right-[-100px] bg-indigo-500/10"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer flex items-center gap-2" onclick="navigate('home')">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-xl shadow-[0_0_15px_rgba(56,189,248,0.5)]">X</div>
+                    <span class="font-bold text-xl tracking-wide">
+                        <span class="en-text">LTX</span>
+                        <span class="ar-text">LTX</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 rtl:space-x-reverse items-center">
+                    <a href="#home" onclick="navigate('home')" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">
+                        <span class="en-text">Home</span><span class="ar-text">الرئيسية</span>
+                    </a>
+                    <a href="#services" onclick="navigate('services')" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">
+                        <span class="en-text">Services</span><span class="ar-text">الخدمات</span>
+                    </a>
+                    <a href="#solutions" onclick="navigate('solutions')" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">
+                        <span class="en-text">Solutions</span><span class="ar-text">الحلول</span>
+                    </a>
+                    <a href="#about" onclick="navigate('about')" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">
+                        <span class="en-text">About</span><span class="ar-text">من نحن</span>
+                    </a>
+                    <a href="#contact" onclick="navigate('contact')" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">
+                        <span class="en-text">Contact</span><span class="ar-text">تواصل معنا</span>
+                    </a>
+                </div>
+
+                <!-- Actions -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button onclick="toggleLang()" class="flex items-center gap-2 text-gray-400 hover:text-white transition px-2 py-1 rounded border border-gray-700 hover:border-gray-500">
+                        <i class="ph ph-globe text-lg"></i>
+                        <span class="en-text text-xs font-bold">عربي</span>
+                        <span class="ar-text text-xs font-bold">EN</span>
+                    </button>
+                    <button onclick="navigate('start-project')" class="btn-gradient text-white px-5 py-2.5 rounded-lg font-medium text-sm flex items-center gap-2">
+                        <span class="en-text">Start Your Project</span>
+                        <span class="ar-text">ابدأ مشروعك</span>
+                        <i class="ph ph-arrow-right en-text"></i>
+                        <i class="ph ph-arrow-left ar-text"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleLang()" class="text-gray-400 hover:text-white transition">
+                        <i class="ph ph-globe text-2xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-gray-800 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#home" onclick="navigate('home'); closeMenu()" class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-md">
+                    <span class="en-text">Home</span><span class="ar-text">الرئيسية</span>
+                </a>
+                <a href="#services" onclick="navigate('services'); closeMenu()" class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-md">
+                    <span class="en-text">Services</span><span class="ar-text">الخدمات</span>
+                </a>
+                <a href="#solutions" onclick="navigate('solutions'); closeMenu()" class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-md">
+                    <span class="en-text">Solutions</span><span class="ar-text">الحلول</span>
+                </a>
+                <a href="#about" onclick="navigate('about'); closeMenu()" class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-md">
+                    <span class="en-text">About</span><span class="ar-text">من نحن</span>
+                </a>
+                <a href="#contact" onclick="navigate('contact'); closeMenu()" class="block px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-md">
+                    <span class="en-text">Contact</span><span class="ar-text">تواصل معنا</span>
+                </a>
+                <button onclick="navigate('start-project'); closeMenu()" class="mt-4 w-full btn-gradient text-white px-5 py-3 rounded-lg font-medium text-sm text-center">
+                    <span class="en-text">Start Your Project</span><span class="ar-text">ابدأ مشروعك</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-20 min-h-screen">
+
+        <!-- ========================================== -->
+        <!-- VIEW: HOME -->
+        <!-- ========================================== -->
+        <section id="view-home" class="view-section active pb-20">
+            <!-- Hero Section -->
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-32 text-center lg:text-start flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 space-y-8 z-10">
+                    <div class="inline-block glass-panel px-4 py-1.5 rounded-full text-xs font-medium text-primary border border-primary/20 mb-2">
+                        <span class="en-text">Premium Libyan Technology Brand</span>
+                        <span class="ar-text">علامة تقنية ليبية رائدة</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+                        <span class="en-text">Architecting the <br> <span class="text-gradient">Digital Future</span></span>
+                        <span class="ar-text">نهندس <span class="text-gradient">المستقبل الرقمي</span> <br> لأعمالك</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 font-light">
+                        <span class="en-text">Libyan Technology X (LTX) builds world-class websites, intelligent systems, scalable mobile apps, and advanced AI solutions for ambitious businesses.</span>
+                        <span class="ar-text">شركة Libyan Technology X (LTX) تبني مواقع عالمية المستوى، أنظمة ذكية، تطبيقات احترافية، وحلول ذكاء اصطناعي للشركات الطموحة.</span>
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <button onclick="navigate('start-project')" class="btn-gradient px-8 py-4 rounded-xl font-medium text-white flex items-center justify-center gap-2 text-lg shadow-lg shadow-primary/20">
+                            <span class="en-text">Start Your Project</span>
+                            <span class="ar-text">ابدأ مشروعك</span>
+                            <i class="ph ph-rocket-launch text-xl"></i>
+                        </button>
+                        <button onclick="navigate('services')" class="glass-panel hover:bg-white/10 px-8 py-4 rounded-xl font-medium text-white transition duration-300 flex items-center justify-center gap-2 text-lg">
+                            <span class="en-text">Explore Services</span>
+                            <span class="ar-text">استكشف الخدمات</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative z-10 hidden lg:block">
+                    <!-- Abstract Hero Graphic -->
+                    <div class="relative w-full aspect-square max-w-[500px] mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-accent/20 rounded-full blur-3xl animate-pulse"></div>
+                        <div class="glass-panel w-full h-full rounded-2xl flex items-center justify-center relative overflow-hidden border border-white/10 shadow-2xl">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+                            <div class="grid grid-cols-2 gap-4 p-8 w-full h-full">
+                                <div class="bg-white/5 rounded-xl border border-white/5 p-4 flex flex-col justify-end gap-2 hover:bg-white/10 transition">
+                                    <i class="ph ph-globe text-3xl text-primary"></i>
+                                    <div class="h-2 w-1/2 bg-gray-600 rounded"></div>
+                                    <div class="h-2 w-3/4 bg-gray-700 rounded"></div>
+                                </div>
+                                <div class="bg-white/5 rounded-xl border border-white/5 p-4 flex flex-col justify-start gap-2 hover:bg-white/10 transition mt-8">
+                                    <i class="ph ph-cpu text-3xl text-accent"></i>
+                                    <div class="h-2 w-3/4 bg-gray-600 rounded"></div>
+                                    <div class="h-2 w-full bg-gray-700 rounded"></div>
+                                </div>
+                                <div class="bg-white/5 rounded-xl border border-white/5 p-4 flex flex-col justify-end gap-2 hover:bg-white/10 transition mb-8">
+                                    <i class="ph ph-device-mobile text-3xl text-secondary"></i>
+                                    <div class="h-2 w-full bg-gray-600 rounded"></div>
+                                    <div class="h-2 w-1/2 bg-gray-700 rounded"></div>
+                                </div>
+                                <div class="bg-white/5 rounded-xl border border-white/5 p-4 flex flex-col justify-start gap-2 hover:bg-white/10 transition">
+                                    <i class="ph ph-brain text-3xl text-primary"></i>
+                                    <div class="h-2 w-2/3 bg-gray-600 rounded"></div>
+                                    <div class="h-2 w-full bg-gray-700 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Intro -->
+            <div class="border-y border-white/5 bg-white/[0.02]">
+                <div class="max-w-7xl mx-auto px-4 py-16 text-center">
+                    <p class="text-xl md:text-2xl font-light text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                        <span class="en-text">"We exist to help businesses transition from traditional operations to seamless, high-performance digital ecosystems. Precision, premium quality, and scalable architecture define every LTX product."</span>
+                        <span class="ar-text">"نحن هنا لمساعدة الشركات على الانتقال من العمل التقليدي إلى بيئات رقمية عالية الأداء. الدقة، الجودة الفائقة، والبنية القابلة للتوسع هي أساس كل منتج من منتجات LTX."</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Core Packages Preview -->
+            <div class="max-w-7xl mx-auto px-4 py-24">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        <span class="en-text">Core Service Packages</span>
+                        <span class="ar-text">باقات الخدمات الأساسية</span>
+                    </h2>
+                    <p class="text-gray-400">
+                        <span class="en-text">Four dedicated pillars to digitize your entire enterprise.</span>
+                        <span class="ar-text">أربع ركائز مخصصة لرقمنة أعمالك بالكامل.</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-panel p-8 rounded-2xl hover-glow cursor-pointer transition-all duration-300 group" onclick="navigate('service-details', 'web')">
+                        <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph ph-browsers text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">LTX Web</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                            <span class="en-text">Premium corporate websites, landing pages, and web platforms optimized for growth and global presence.</span>
+                            <span class="ar-text">مواقع شركات فاخرة، صفحات هبوط، ومنصات ويب محسنة للنمو والحضور العالمي.</span>
+                        </p>
+                        <span class="text-primary text-sm font-medium flex items-center gap-2 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform">
+                            <span class="en-text">Explore Package</span><span class="ar-text">استكشف الباقة</span>
+                            <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                        </span>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass-panel p-8 rounded-2xl hover-glow cursor-pointer transition-all duration-300 group" onclick="navigate('service-details', 'system')">
+                        <div class="w-14 h-14 bg-indigo-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph ph-kanban text-3xl text-accent"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">LTX System</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                            <span class="en-text">Advanced Admin dashboards, CRM systems, and internal operations management software.</span>
+                            <span class="ar-text">لوحات تحكم متقدمة، أنظمة إدارة العملاء (CRM)، وبرمجيات إدارة العمليات الداخلية.</span>
+                        </p>
+                        <span class="text-primary text-sm font-medium flex items-center gap-2 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform">
+                            <span class="en-text">Explore Package</span><span class="ar-text">استكشف الباقة</span>
+                            <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                        </span>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-panel p-8 rounded-2xl hover-glow cursor-pointer transition-all duration-300 group" onclick="navigate('service-details', 'app')">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph ph-device-mobile-camera text-3xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">LTX App</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                            <span class="en-text">Scalable mobile and web applications with modern UX/UI interfaces for engaging customer experiences.</span>
+                            <span class="ar-text">تطبيقات هواتف وويب قابلة للتوسع مع واجهات مستخدم حديثة لتجارب عملاء استثنائية.</span>
+                        </p>
+                        <span class="text-primary text-sm font-medium flex items-center gap-2 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform">
+                            <span class="en-text">Explore Package</span><span class="ar-text">استكشف الباقة</span>
+                            <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                        </span>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="glass-panel p-8 rounded-2xl hover-glow cursor-pointer transition-all duration-300 group" onclick="navigate('service-details', 'ai')">
+                        <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph ph-brain text-3xl text-purple-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">LTX AI</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-3">
+                            <span class="en-text">Smart assistants, WhatsApp automation, and customized AI solutions to power up your workflows.</span>
+                            <span class="ar-text">مساعدين أذكياء، أتمتة عبر واتساب، وحلول ذكاء اصطناعي مخصصة لتطوير عملياتك.</span>
+                        </p>
+                        <span class="text-primary text-sm font-medium flex items-center gap-2 group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform">
+                            <span class="en-text">Explore Package</span><span class="ar-text">استكشف الباقة</span>
+                            <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industries We Serve -->
+            <div class="bg-[#05080f] py-24 border-y border-white/5">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                                <span class="en-text">Industries We Serve</span>
+                                <span class="ar-text">قطاعات نخدمها</span>
+                            </h2>
+                            <p class="text-gray-400 max-w-xl">
+                                <span class="en-text">Tailored digital solutions built to solve the specific challenges of your industry.</span>
+                                <span class="ar-text">حلول رقمية مخصصة مبنية لحل التحديات الخاصة بقطاعك.</span>
+                            </p>
+                        </div>
+                        <button onclick="navigate('solutions')" class="text-primary hover:text-white transition flex items-center gap-2 font-medium">
+                            <span class="en-text">View All Solutions</span><span class="ar-text">عرض كل الحلول</span>
+                            <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Industry cards rendered via HTML directly for simplicity -->
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-buildings text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Companies</span><span class="font-medium ar-text">الشركات المؤسسية</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-coffee text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Restaurants & Cafes</span><span class="font-medium ar-text">المطاعم والمقاهي</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-heartbeat text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Clinics & Medical</span><span class="font-medium ar-text">العيادات الطبية</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-storefront text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Retail Stores</span><span class="font-medium ar-text">المتاجر</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-rocket text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Startups</span><span class="font-medium ar-text">الشركات الناشئة</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-truck text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Logistics</span><span class="font-medium ar-text">الخدمات اللوجستية</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-video-camera text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Event & Media</span><span class="font-medium ar-text">الإعلام والفعاليات</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl text-center hover:bg-white/5 transition border-transparent">
+                            <i class="ph ph-briefcase text-3xl text-gray-300 mb-3 block"></i>
+                            <span class="font-medium en-text">Service Providers</span><span class="font-medium ar-text">مقدمي الخدمات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How We Work -->
+            <div class="max-w-7xl mx-auto px-4 py-24">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        <span class="en-text">Our Workflow</span>
+                        <span class="ar-text">آلية العمل</span>
+                    </h2>
+                    <p class="text-gray-400">
+                        <span class="en-text">A transparent, structured approach to deliver premium digital products.</span>
+                        <span class="ar-text">منهجية منظمة وشفافة لتقديم منتجات رقمية فائقة الجودة.</span>
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+                    <div class="p-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 border border-white/10 text-xl font-bold text-gray-400">1</div>
+                        <h4 class="font-bold mb-2"><span class="en-text">Discover</span><span class="ar-text">الاستكشاف</span></h4>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="hidden lg:block absolute top-10 left-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent -z-10"></div>
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 border border-white/10 text-xl font-bold text-gray-400">2</div>
+                        <h4 class="font-bold mb-2"><span class="en-text">Plan</span><span class="ar-text">التخطيط</span></h4>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="hidden lg:block absolute top-10 left-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent -z-10"></div>
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 border border-white/10 text-xl font-bold text-gray-400">3</div>
+                        <h4 class="font-bold mb-2"><span class="en-text">Design</span><span class="ar-text">التصميم</span></h4>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="hidden lg:block absolute top-10 left-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent -z-10"></div>
+                        <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 border border-primary/50 text-xl font-bold text-primary shadow-[0_0_15px_rgba(56,189,248,0.2)]">4</div>
+                        <h4 class="font-bold mb-2 text-primary"><span class="en-text">Build</span><span class="ar-text">التطوير</span></h4>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="hidden lg:block absolute top-10 left-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent -z-10"></div>
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 border border-white/10 text-xl font-bold text-gray-400">5</div>
+                        <h4 class="font-bold mb-2"><span class="en-text">Launch</span><span class="ar-text">الإطلاق</span></h4>
+                    </div>
+                    <div class="p-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 border border-white/10 text-xl font-bold text-gray-400">6</div>
+                        <h4 class="font-bold mb-2"><span class="en-text">Improve</span><span class="ar-text">التحسين</span></h4>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Global CTA Section -->
+            <div id="cta-section"></div> <!-- Injected by JS to keep DRY -->
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: SERVICES (List of all) -->
+        <!-- ========================================== -->
+        <section id="view-services" class="view-section pb-20 pt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 max-w-3xl mx-auto">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                        <span class="en-text">Premium <span class="text-gradient">Services</span></span>
+                        <span class="ar-text"><span class="text-gradient">خدماتنا</span> الفاخرة</span>
+                    </h1>
+                    <p class="text-lg text-gray-400">
+                        <span class="en-text">Explore our core service packages designed to elevate your business operations and digital presence.</span>
+                        <span class="ar-text">استكشف باقات خدماتنا الأساسية المصممة للارتقاء بعمليات عملك وحضورك الرقمي.</span>
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Repeated layout for each service card in list view -->
+                    <!-- LTX Web -->
+                    <div class="glass-panel p-8 md:p-12 rounded-3xl flex flex-col md:flex-row gap-10 items-center hover:border-white/20 transition-colors">
+                        <div class="md:w-1/3 w-full aspect-video md:aspect-square bg-gradient-to-br from-blue-900/40 to-slate-900 rounded-2xl flex items-center justify-center border border-white/5">
+                            <i class="ph ph-desktop text-8xl text-primary drop-shadow-[0_0_25px_rgba(56,189,248,0.4)]"></i>
+                        </div>
+                        <div class="md:w-2/3 w-full">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold tracking-wider text-gray-300">PACKAGE 1</span>
+                                <h2 class="text-3xl font-bold">LTX Web</h2>
+                            </div>
+                            <p class="text-gray-400 text-lg mb-6">
+                                <span class="en-text">We build high-performance, beautifully designed websites that serve as the digital headquarters for your brand. Fully responsive, SEO-ready, and optimized for conversions.</span>
+                                <span class="ar-text">نبني مواقع ويب عالية الأداء ومصممة بأناقة لتكون المقر الرقمي لعلامتك التجارية. متجاوبة بالكامل، مهيأة لمحركات البحث، ومحسنة لزيادة المبيعات.</span>
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Corporate Websites</span><span class="ar-text">مواقع الشركات</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Booking Platforms</span><span class="ar-text">منصات الحجز</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Restaurant & Clinic Sites</span><span class="ar-text">مواقع المطاعم والعيادات</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Fully Bilingual (AR/EN)</span><span class="ar-text">ثنائية اللغة بالكامل</span></li>
+                            </ul>
+                            <div class="flex gap-4">
+                                <button onclick="navigate('service-details', 'web')" class="btn-gradient px-6 py-3 rounded-lg text-white font-medium text-sm">
+                                    <span class="en-text">View Full Details</span><span class="ar-text">عرض التفاصيل كاملة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LTX System -->
+                    <div class="glass-panel p-8 md:p-12 rounded-3xl flex flex-col md:flex-row-reverse gap-10 items-center hover:border-white/20 transition-colors">
+                        <div class="md:w-1/3 w-full aspect-video md:aspect-square bg-gradient-to-br from-indigo-900/40 to-slate-900 rounded-2xl flex items-center justify-center border border-white/5">
+                            <i class="ph ph-database text-8xl text-accent drop-shadow-[0_0_25px_rgba(129,140,248,0.4)]"></i>
+                        </div>
+                        <div class="md:w-2/3 w-full">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold tracking-wider text-gray-300">PACKAGE 2</span>
+                                <h2 class="text-3xl font-bold">LTX System</h2>
+                            </div>
+                            <p class="text-gray-400 text-lg mb-6">
+                                <span class="en-text">Digitize your internal workflows with robust, customized management systems. Stop using spreadsheets and start using automated dashboards.</span>
+                                <span class="ar-text">قم برقمنة سير عملك الداخلي باستخدام أنظمة إدارة قوية ومخصصة. تخلص من جداول البيانات وابدأ في استخدام لوحات تحكم مؤتمتة.</span>
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Admin Dashboards</span><span class="ar-text">لوحات تحكم للإدارة</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">CRM Systems</span><span class="ar-text">أنظمة إدارة العملاء CRM</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Order Management</span><span class="ar-text">إدارة الطلبات</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Multi-role Access</span><span class="ar-text">صلاحيات متعددة للمستخدمين</span></li>
+                            </ul>
+                            <div class="flex gap-4">
+                                <button onclick="navigate('service-details', 'system')" class="bg-white/10 hover:bg-white/20 border border-white/10 px-6 py-3 rounded-lg text-white font-medium text-sm transition">
+                                    <span class="en-text">View Full Details</span><span class="ar-text">عرض التفاصيل كاملة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LTX App -->
+                    <div class="glass-panel p-8 md:p-12 rounded-3xl flex flex-col md:flex-row gap-10 items-center hover:border-white/20 transition-colors">
+                        <div class="md:w-1/3 w-full aspect-video md:aspect-square bg-gradient-to-br from-cyan-900/40 to-slate-900 rounded-2xl flex items-center justify-center border border-white/5">
+                            <i class="ph ph-app-window text-8xl text-secondary drop-shadow-[0_0_25px_rgba(34,211,238,0.4)]"></i>
+                        </div>
+                        <div class="md:w-2/3 w-full">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold tracking-wider text-gray-300">PACKAGE 3</span>
+                                <h2 class="text-3xl font-bold">LTX App</h2>
+                            </div>
+                            <p class="text-gray-400 text-lg mb-6">
+                                <span class="en-text">Launch your own scalable mobile or web application. We design intuitive UI/UX and develop lightweight, fast products that users love.</span>
+                                <span class="ar-text">أطلق تطبيق الجوال أو الويب الخاص بك. نحن نصمم واجهات استخدام مريحة ونطور منتجات سريعة وخفيفة يحبها المستخدمون.</span>
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Mobile Apps (iOS/Android)</span><span class="ar-text">تطبيقات الهواتف (iOS/Android)</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Web Apps (PWA)</span><span class="ar-text">تطبيقات الويب (PWA)</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Customer-facing Apps</span><span class="ar-text">تطبيقات موجهة للعملاء</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Internal Operational Apps</span><span class="ar-text">تطبيقات تشغيلية داخلية</span></li>
+                            </ul>
+                            <div class="flex gap-4">
+                                <button onclick="navigate('service-details', 'app')" class="btn-gradient px-6 py-3 rounded-lg text-white font-medium text-sm">
+                                    <span class="en-text">View Full Details</span><span class="ar-text">عرض التفاصيل كاملة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LTX AI -->
+                    <div class="glass-panel p-8 md:p-12 rounded-3xl flex flex-col md:flex-row-reverse gap-10 items-center hover:border-white/20 transition-colors">
+                        <div class="md:w-1/3 w-full aspect-video md:aspect-square bg-gradient-to-br from-purple-900/40 to-slate-900 rounded-2xl flex items-center justify-center border border-white/5">
+                            <i class="ph ph-robot text-8xl text-purple-400 drop-shadow-[0_0_25px_rgba(192,132,252,0.4)]"></i>
+                        </div>
+                        <div class="md:w-2/3 w-full">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold tracking-wider text-gray-300">PACKAGE 4</span>
+                                <h2 class="text-3xl font-bold">LTX AI</h2>
+                            </div>
+                            <p class="text-gray-400 text-lg mb-6">
+                                <span class="en-text">Incorporate the power of Artificial Intelligence into your business. From smart chatbots to automated WhatsApp customer service and internal knowledge bots.</span>
+                                <span class="ar-text">ادمج قوة الذكاء الاصطناعي في عملك. من روبوتات الدردشة الذكية إلى خدمة العملاء المؤتمتة عبر واتساب ومساعدي المعرفة الداخليين.</span>
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-sm text-gray-300">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">Website AI Assistants</span><span class="ar-text">مساعد ذكاء اصطناعي للموقع</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">WhatsApp Automation</span><span class="ar-text">أتمتة الواتساب</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">RAG Knowledge Bots</span><span class="ar-text">روبوتات المعرفة RAG</span></li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">Smart FAQ Agents</span><span class="ar-text">وكلاء الأسئلة الشائعة الأذكياء</span></li>
+                            </ul>
+                            <div class="flex gap-4">
+                                <button onclick="navigate('service-details', 'ai')" class="bg-white/10 hover:bg-white/20 border border-white/10 px-6 py-3 rounded-lg text-white font-medium text-sm transition">
+                                    <span class="en-text">View Full Details</span><span class="ar-text">عرض التفاصيل كاملة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: SERVICE DETAILS (Dynamic Content) -->
+        <!-- ========================================== -->
+        <section id="view-service-details" class="view-section pb-20 pt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <button onclick="navigate('services')" class="mb-8 text-gray-400 hover:text-white flex items-center gap-2 transition">
+                    <i class="ph ph-arrow-left en-text"></i><i class="ph ph-arrow-right ar-text"></i>
+                    <span class="en-text">Back to Services</span><span class="ar-text">العودة للخدمات</span>
+                </button>
+
+                <!-- This container will hold the dynamically selected service details -->
+                <div id="service-detail-content" class="glass-panel p-8 md:p-12 rounded-3xl min-h-[500px]">
+                    <!-- Content injected via JS based on selection -->
+                </div>
+
+                <!-- Shared CTA for details page -->
+                <div class="mt-12 text-center bg-gradient-to-b from-transparent to-blue-900/20 p-10 rounded-3xl border border-white/5">
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Ready to implement this solution?</span>
+                        <span class="ar-text">هل أنت مستعد لتنفيذ هذا الحل؟</span>
+                    </h3>
+                    <button onclick="navigate('start-project')" class="btn-gradient px-8 py-4 rounded-xl font-medium text-white shadow-lg inline-flex items-center gap-2">
+                        <span class="en-text">Request a Quote</span><span class="ar-text">اطلب عرض سعر</span>
+                        <i class="ph ph-paper-plane-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: SOLUTIONS -->
+        <!-- ========================================== -->
+        <section id="view-solutions" class="view-section pb-20 pt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                        <span class="en-text">Business <span class="text-gradient">Solutions</span></span>
+                        <span class="ar-text"><span class="text-gradient">حلول</span> الأعمال</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        <span class="en-text">Find the right technological answer to your specific business challenge.</span>
+                        <span class="ar-text">اعثر على الحل التكنولوجي المناسب لتحديات عملك المحددة.</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Solution 1 -->
+                    <div class="bg-gradient-to-br from-[#111827] to-[#0a0f1a] p-8 rounded-2xl border border-white/10 hover:border-primary/30 transition-all">
+                        <div class="text-primary text-sm font-bold tracking-wider mb-2 uppercase">
+                            <span class="en-text">Challenge</span><span class="ar-text">التحدي</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">
+                            <span class="en-text">Need more customers & online presence?</span>
+                            <span class="ar-text">تحتاج لعملاء أكثر وتواجد رقمي قوي؟</span>
+                        </h3>
+                        <p class="text-gray-400 mb-6 pb-6 border-b border-white/10">
+                            <span class="en-text">If your business lacks visibility, looks outdated online, or fails to convert visitors into clients, you need a modern digital storefront.</span>
+                            <span class="ar-text">إذا كان عملك يفتقر للظهور، أو يبدو قديماً على الإنترنت، أو يفشل في تحويل الزوار إلى عملاء، فأنت بحاجة إلى واجهة رقمية حديثة.</span>
+                        </p>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="text-gray-500 text-sm mb-1"><span class="en-text">Solution</span><span class="ar-text">الحل المقترح</span></div>
+                                <div class="text-xl font-bold flex items-center gap-2">
+                                    <i class="ph-fill ph-browsers text-primary"></i> LTX Web
+                                </div>
+                            </div>
+                            <button onclick="navigate('service-details', 'web')" class="text-primary hover:text-white font-medium text-sm transition flex items-center gap-1">
+                                <span class="en-text">Explore</span><span class="ar-text">استكشف</span> <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Solution 2 -->
+                    <div class="bg-gradient-to-br from-[#111827] to-[#0a0f1a] p-8 rounded-2xl border border-white/10 hover:border-accent/30 transition-all">
+                        <div class="text-accent text-sm font-bold tracking-wider mb-2 uppercase">
+                            <span class="en-text">Challenge</span><span class="ar-text">التحدي</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">
+                            <span class="en-text">Need better internal operations & tracking?</span>
+                            <span class="ar-text">تعاني من فوضى في العمليات الداخلية والمتابعة؟</span>
+                        </h3>
+                        <p class="text-gray-400 mb-6 pb-6 border-b border-white/10">
+                            <span class="en-text">Relying on paper, scattered Excel sheets, and disconnected tools leads to errors and lost revenue. Centralize your management.</span>
+                            <span class="ar-text">الاعتماد على الورق وجداول الإكسل المبعثرة والأدوات غير المترابطة يؤدي إلى أخطاء وخسائر. قم بمركزية إدارتك.</span>
+                        </p>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="text-gray-500 text-sm mb-1"><span class="en-text">Solution</span><span class="ar-text">الحل المقترح</span></div>
+                                <div class="text-xl font-bold flex items-center gap-2">
+                                    <i class="ph-fill ph-kanban text-accent"></i> LTX System
+                                </div>
+                            </div>
+                            <button onclick="navigate('service-details', 'system')" class="text-accent hover:text-white font-medium text-sm transition flex items-center gap-1">
+                                <span class="en-text">Explore</span><span class="ar-text">استكشف</span> <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Solution 3 -->
+                    <div class="bg-gradient-to-br from-[#111827] to-[#0a0f1a] p-8 rounded-2xl border border-white/10 hover:border-secondary/30 transition-all">
+                        <div class="text-secondary text-sm font-bold tracking-wider mb-2 uppercase">
+                            <span class="en-text">Challenge</span><span class="ar-text">التحدي</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">
+                            <span class="en-text">Need a custom digital product for users?</span>
+                            <span class="ar-text">تحتاج لمنتج رقمي مخصص لتفاعل المستخدمين؟</span>
+                        </h3>
+                        <p class="text-gray-400 mb-6 pb-6 border-b border-white/10">
+                            <span class="en-text">Whether it's a booking app, delivery platform, or a custom tool, you need an app that lives on your customers' devices.</span>
+                            <span class="ar-text">سواء كان تطبيق حجز، منصة توصيل، أو أداة مخصصة، أنت بحاجة إلى تطبيق يعيش في أجهزة عملائك لتسهيل وصولهم.</span>
+                        </p>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="text-gray-500 text-sm mb-1"><span class="en-text">Solution</span><span class="ar-text">الحل المقترح</span></div>
+                                <div class="text-xl font-bold flex items-center gap-2">
+                                    <i class="ph-fill ph-device-mobile-camera text-secondary"></i> LTX App
+                                </div>
+                            </div>
+                            <button onclick="navigate('service-details', 'app')" class="text-secondary hover:text-white font-medium text-sm transition flex items-center gap-1">
+                                <span class="en-text">Explore</span><span class="ar-text">استكشف</span> <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Solution 4 -->
+                    <div class="bg-gradient-to-br from-[#111827] to-[#0a0f1a] p-8 rounded-2xl border border-white/10 hover:border-purple-400/30 transition-all">
+                        <div class="text-purple-400 text-sm font-bold tracking-wider mb-2 uppercase">
+                            <span class="en-text">Challenge</span><span class="ar-text">التحدي</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">
+                            <span class="en-text">Need smarter support and automation?</span>
+                            <span class="ar-text">تحتاج إلى دعم أذكى وأتمتة المهام المكررة؟</span>
+                        </h3>
+                        <p class="text-gray-400 mb-6 pb-6 border-b border-white/10">
+                            <span class="en-text">Handling repetitive customer queries drains resources. Implement AI to reply instantly, guide users, and save time 24/7.</span>
+                            <span class="ar-text">التعامل مع استفسارات العملاء المتكررة يستنزف الموارد. قم بتطبيق الذكاء الاصطناعي للرد الفوري وتوجيه المستخدمين وتوفير الوقت 24/7.</span>
+                        </p>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="text-gray-500 text-sm mb-1"><span class="en-text">Solution</span><span class="ar-text">الحل المقترح</span></div>
+                                <div class="text-xl font-bold flex items-center gap-2">
+                                    <i class="ph-fill ph-brain text-purple-400"></i> LTX AI
+                                </div>
+                            </div>
+                            <button onclick="navigate('service-details', 'ai')" class="text-purple-400 hover:text-white font-medium text-sm transition flex items-center gap-1">
+                                <span class="en-text">Explore</span><span class="ar-text">استكشف</span> <i class="ph ph-arrow-right en-text"></i><i class="ph ph-arrow-left ar-text"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: ABOUT -->
+        <!-- ========================================== -->
+        <section id="view-about" class="view-section pb-20 pt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-panel rounded-3xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-900/50 to-slate-900 p-12 md:p-20 text-center">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                            <span class="en-text">About <span class="text-gradient">LTX</span></span>
+                            <span class="ar-text">عن شركة <span class="text-gradient">LTX</span></span>
+                        </h1>
+                        <p class="text-xl text-gray-300 max-w-3xl mx-auto font-light">
+                            <span class="en-text">Libyan Technology X is a premium digital agency committed to architecting advanced technological solutions that drive real business value.</span>
+                            <span class="ar-text">شركة Libyan Technology X هي وكالة رقمية فاخرة تلتزم بهندسة حلول تقنية متقدمة تقود إلى قيمة تجارية حقيقية.</span>
+                        </p>
+                    </div>
+                    
+                    <div class="p-8 md:p-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white">
+                                <span class="en-text">Our Mission</span><span class="ar-text">مهمتنا</span>
+                            </h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                <span class="en-text">To elevate the standard of digital products in the region by providing world-class websites, robust systems, and intelligent applications. We aim to bridge the gap between traditional business operations and the modern, automated, digital-first economy.</span>
+                                <span class="ar-text">الارتقاء بمستوى المنتجات الرقمية في المنطقة من خلال تقديم مواقع إلكترونية عالمية المستوى، أنظمة قوية، وتطبيقات ذكية. نهدف إلى سد الفجوة بين العمليات التجارية التقليدية والاقتصاد الحديث القائم على الرقمية والأتمتة.</span>
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white">
+                                <span class="en-text">What Makes Us Different</span><span class="ar-text">ما الذي يميزنا</span>
+                            </h3>
+                            <ul class="space-y-4 text-gray-400">
+                                <li class="flex gap-3 items-start">
+                                    <i class="ph-fill ph-check-circle text-primary mt-1 text-lg"></i>
+                                    <span>
+                                        <strong class="text-white en-text">Premium Quality:</strong><strong class="text-white ar-text">جودة فائقة:</strong>
+                                        <span class="en-text">We do not use cheap templates. Every line of code is optimized for performance and aesthetics.</span>
+                                        <span class="ar-text">نحن لا نستخدم قوالب رخيصة. كل سطر برمجي محسن للأداء والجمالية.</span>
+                                    </span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <i class="ph-fill ph-check-circle text-primary mt-1 text-lg"></i>
+                                    <span>
+                                        <strong class="text-white en-text">Business-Focused:</strong><strong class="text-white ar-text">التركيز على الأعمال:</strong>
+                                        <span class="en-text">Our solutions are designed to solve operational problems and increase your revenue, not just look good.</span>
+                                        <span class="ar-text">حلولنا مصممة لحل المشاكل التشغيلية وزيادة إيراداتك، وليس فقط لتبدو جميلة.</span>
+                                    </span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <i class="ph-fill ph-check-circle text-primary mt-1 text-lg"></i>
+                                    <span>
+                                        <strong class="text-white en-text">Bilingual Native:</strong><strong class="text-white ar-text">ثنائية لغة أصيلة:</strong>
+                                        <span class="en-text">Perfect execution of Arabic (RTL) and English (LTR) layouts without compromise.</span>
+                                        <span class="ar-text">تنفيذ مثالي للتخطيطات باللغتين العربية والإنجليزية دون تنازلات.</span>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: CONTACT -->
+        <!-- ========================================== -->
+        <section id="view-contact" class="view-section pb-20 pt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                        <span class="en-text">Get in <span class="text-gradient">Touch</span></span>
+                        <span class="ar-text"><span class="text-gradient">تواصل</span> معنا</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        <span class="en-text">Have a project in mind or need digital consultation? Reach out to our team directly.</span>
+                        <span class="ar-text">هل لديك مشروع في ذهنك أو تحتاج إلى استشارة رقمية؟ تواصل مع فريقنا مباشرة.</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Contact Info Cards -->
+                    <div class="lg:col-span-1 space-y-4">
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-primary text-xl">
+                                <i class="ph-fill ph-whatsapp-logo"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400"><span class="en-text">Phone / WhatsApp</span><span class="ar-text">هاتف / واتساب</span></p>
+                                <p class="font-bold text-lg" dir="ltr">091 516 6502</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-accent text-xl">
+                                <i class="ph-fill ph-envelope-simple"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400"><span class="en-text">Email Address</span><span class="ar-text">البريد الإلكتروني</span></p>
+                                <p class="font-bold text-sm lg:text-base">elseadyosef56@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-panel p-8 rounded-2xl mt-8 bg-gradient-to-br from-blue-900/20 to-transparent border-primary/20">
+                            <h4 class="font-bold text-lg mb-2 text-white">
+                                <span class="en-text">Ready to build?</span><span class="ar-text">جاهز للبناء؟</span>
+                            </h4>
+                            <p class="text-sm text-gray-400 mb-6">
+                                <span class="en-text">Skip the general inquiry and go straight to our project request form for a faster quote.</span>
+                                <span class="ar-text">تخطى الاستفسار العام وانتقل مباشرة إلى نموذج طلب المشروع للحصول على تسعير أسرع.</span>
+                            </p>
+                            <button onclick="navigate('start-project')" class="w-full btn-gradient py-3 rounded-lg text-white font-medium text-sm">
+                                <span class="en-text">Start Project Form</span><span class="ar-text">نموذج بدء المشروع</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form (Visual only for SPA demo) -->
+                    <div class="lg:col-span-2 glass-panel p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold mb-6">
+                            <span class="en-text">Send us a message</span><span class="ar-text">أرسل لنا رسالة</span>
+                        </h3>
+                        <form onsubmit="event.preventDefault(); alert('Form submitted successfully!');" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-1 en-text">Full Name</label>
+                                    <label class="block text-sm text-gray-400 mb-1 ar-text">الاسم الكامل</label>
+                                    <input type="text" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-1 en-text">Email</label>
+                                    <label class="block text-sm text-gray-400 mb-1 ar-text">البريد الإلكتروني</label>
+                                    <input type="email" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1 en-text">Subject</label>
+                                <label class="block text-sm text-gray-400 mb-1 ar-text">الموضوع</label>
+                                <input type="text" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1 en-text">Message</label>
+                                <label class="block text-sm text-gray-400 mb-1 ar-text">الرسالة</label>
+                                <textarea rows="5" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" required></textarea>
+                            </div>
+                            <button type="submit" class="bg-white text-gray-900 hover:bg-gray-200 px-8 py-3 rounded-lg font-bold transition">
+                                <span class="en-text">Send Message</span><span class="ar-text">إرسال الرسالة</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: START PROJECT (Crucial Form) -->
+        <!-- ========================================== -->
+        <section id="view-start-project" class="view-section pb-20 pt-10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h1 class="text-4xl font-bold mb-4">
+                        <span class="en-text">Start Your <span class="text-gradient">Project</span></span>
+                        <span class="ar-text">ابدأ <span class="text-gradient">مشروعك</span></span>
+                    </h1>
+                    <p class="text-gray-400">
+                        <span class="en-text">Fill out this quick form so we can understand your business needs. No account required.</span>
+                        <span class="ar-text">املأ هذا النموذج السريع لنتمكن من فهم احتياجات عملك. لا يتطلب إنشاء حساب.</span>
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8 md:p-10 rounded-3xl relative overflow-hidden">
+                    <!-- Decorative background element -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Project request sent! We will contact you soon.');" class="space-y-6 relative z-10">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Personal Info -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 en-text">Full Name *</label>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 ar-text">الاسم الكامل *</label>
+                                <input type="text" class="w-full bg-[#05080f] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-primary transition" placeholder="John Doe" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 en-text">Phone Number *</label>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 ar-text">رقم الهاتف *</label>
+                                <input type="tel" class="w-full bg-[#05080f] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-primary transition" dir="ltr" placeholder="09X XXX XXXX" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 en-text">Email Address</label>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 ar-text">البريد الإلكتروني</label>
+                                <input type="email" class="w-full bg-[#05080f] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-primary transition" placeholder="email@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 en-text">Company / Business Name *</label>
+                                <label class="block text-sm font-medium text-gray-300 mb-2 ar-text">اسم الشركة / النشاط التجاري *</label>
+                                <input type="text" class="w-full bg-[#05080f] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-primary transition" required>
+                            </div>
+                        </div>
+
+                        <!-- Service Selection -->
+                        <div class="border-t border-white/5 pt-6 mt-6">
+                            <label class="block text-sm font-medium text-gray-300 mb-4 en-text">Select Service Package *</label>
+                            <label class="block text-sm font-medium text-gray-300 mb-4 ar-text">اختر باقة الخدمة المرجوة *</label>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="web" class="peer sr-only" required>
+                                    <div class="glass-panel border-white/10 rounded-xl p-4 text-center peer-checked:border-primary peer-checked:bg-primary/10 transition">
+                                        <i class="ph ph-browsers text-2xl mb-2 text-primary"></i>
+                                        <div class="font-bold text-sm">LTX Web</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="system" class="peer sr-only">
+                                    <div class="glass-panel border-white/10 rounded-xl p-4 text-center peer-checked:border-accent peer-checked:bg-accent/10 transition">
+                                        <i class="ph ph-kanban text-2xl mb-2 text-accent"></i>
+                                        <div class="font-bold text-sm">LTX System</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="app" class="peer sr-only">
+                                    <div class="glass-panel border-white/10 rounded-xl p-4 text-center peer-checked:border-secondary peer-checked:bg-secondary/10 transition">
+                                        <i class="ph ph-device-mobile-camera text-2xl mb-2 text-secondary"></i>
+                                        <div class="font-bold text-sm">LTX App</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="ai" class="peer sr-only">
+                                    <div class="glass-panel border-white/10 rounded-xl p-4 text-center peer-checked:border-purple-400 peer-checked:bg-purple-400/10 transition">
+                                        <i class="ph ph-brain text-2xl mb-2 text-purple-400"></i>
+                                        <div class="font-bold text-sm">LTX AI</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Project Details -->
+                        <div class="border-t border-white/5 pt-6">
+                            <label class="block text-sm font-medium text-gray-300 mb-2 en-text">Project Details (Optional)</label>
+                            <label class="block text-sm font-medium text-gray-300 mb-2 ar-text">تفاصيل المشروع (اختياري)</label>
+                            <textarea rows="4" class="w-full bg-[#05080f] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-primary transition" placeholder="Tell us briefly about what you want to build..."></textarea>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                            <button type="submit" class="flex-1 btn-gradient py-4 rounded-xl font-bold text-white shadow-lg text-lg">
+                                <span class="en-text">Submit Request</span><span class="ar-text">إرسال الطلب</span>
+                            </button>
+                            <a href="https://wa.me/218915166502" target="_blank" class="flex-1 bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#25D366] py-4 rounded-xl font-bold transition flex items-center justify-center gap-2 text-lg">
+                                <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                                <span class="en-text">Quick Request via WhatsApp</span><span class="ar-text">طلب سريع عبر واتساب</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global CTA Template (Used dynamically) -->
+    <template id="global-cta-template">
+        <div class="bg-gradient-to-r from-[#0a0f1a] via-[#111827] to-[#0a0f1a] border-y border-white/5 py-20 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50"></div>
+            <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+                    <span class="en-text">Ready to Build with <span class="text-primary">LTX</span>?</span>
+                    <span class="ar-text">هل أنت مستعد للبناء مع <span class="text-primary">LTX</span>؟</span>
+                </h2>
+                <p class="text-xl text-gray-400 mb-10">
+                    <span class="en-text">Join the elite businesses transforming their operations through world-class digital solutions.</span>
+                    <span class="ar-text">انضم إلى الشركات النخبة التي تقوم بتحويل عملياتها من خلال حلول رقمية عالمية المستوى.</span>
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="navigate('start-project')" class="btn-gradient px-8 py-4 rounded-xl font-medium text-white text-lg">
+                        <span class="en-text">Build with LTX</span><span class="ar-text">ابْنِ مشروعك مع LTX</span>
+                    </button>
+                    <a href="https://wa.me/218915166502" target="_blank" class="glass-panel hover:bg-white/10 px-8 py-4 rounded-xl font-medium text-white transition flex items-center justify-center gap-2 text-lg">
+                        <i class="ph-fill ph-whatsapp-logo text-[#25D366]"></i>
+                        <span class="en-text">Talk on WhatsApp</span><span class="ar-text">تحدث عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Footer -->
+    <footer class="bg-[#05080f] border-t border-white/5 pt-16 pb-8 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1 text-center md:text-start rtl:md:text-right">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-white">X</div>
+                        <span class="font-bold text-xl tracking-wide">LTX</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        <span class="en-text">Premium Libyan technology brand offering advanced digital solutions for modern businesses.</span>
+                        <span class="ar-text">علامة تقنية ليبية فاخرة تقدم حلولاً رقمية متقدمة للأعمال الحديثة.</span>
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start gap-4">
+                        <a href="#" class="text-gray-500 hover:text-white transition"><i class="ph-fill ph-facebook-logo text-2xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-white transition"><i class="ph-fill ph-instagram-logo text-2xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-white transition"><i class="ph-fill ph-linkedin-logo text-2xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs"><span class="en-text">Services</span><span class="ar-text">الخدمات</span></h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" onclick="navigate('service-details', 'web')" class="hover:text-primary transition">LTX Web</a></li>
+                        <li><a href="#" onclick="navigate('service-details', 'system')" class="hover:text-primary transition">LTX System</a></li>
+                        <li><a href="#" onclick="navigate('service-details', 'app')" class="hover:text-primary transition">LTX App</a></li>
+                        <li><a href="#" onclick="navigate('service-details', 'ai')" class="hover:text-primary transition">LTX AI</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs"><span class="en-text">Company</span><span class="ar-text">الشركة</span></h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#about" onclick="navigate('about')" class="hover:text-primary transition"><span class="en-text">About LTX</span><span class="ar-text">عن LTX</span></a></li>
+                        <li><a href="#solutions" onclick="navigate('solutions')" class="hover:text-primary transition"><span class="en-text">Solutions</span><span class="ar-text">الحلول</span></a></li>
+                        <li><a href="#contact" onclick="navigate('contact')" class="hover:text-primary transition"><span class="en-text">Contact Us</span><span class="ar-text">تواصل معنا</span></a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4 uppercase tracking-wider text-xs"><span class="en-text">Contact</span><span class="ar-text">الاتصال</span></h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-2"><i class="ph ph-phone"></i> <span dir="ltr">091 516 6502</span></li>
+                        <li class="flex items-center gap-2"><i class="ph ph-envelope-simple"></i> elseadyosef56@gmail.com</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-map-pin"></i> <span class="en-text">Tripoli, Libya</span><span class="ar-text">طرابلس، ليبيا</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 gap-4">
+                <p>&copy; 2026 Libyan Technology X (LTX). <span class="en-text">All rights reserved.</span><span class="ar-text">جميع الحقوق محفوظة.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/218915166502" target="_blank" class="fixed bottom-6 right-6 md:bottom-10 md:right-10 w-14 h-14 bg-[#25D366] hover:bg-[#1ebd5a] text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50 rtl:right-auto rtl:left-6 rtl:md:left-10 text-3xl">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- Service Details Content Data (Hidden in DOM, used by JS) -->
+    <div id="service-data-web" class="hidden">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="p-4 bg-primary/10 rounded-2xl text-primary text-4xl"><i class="ph ph-browsers"></i></div>
+            <div>
+                <h2 class="text-3xl font-bold">LTX Web</h2>
+                <p class="text-gray-400 en-text">Premium Web Development Solutions</p>
+                <p class="text-gray-400 ar-text">حلول تطوير الويب الفاخرة</p>
+            </div>
+        </div>
+        <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+            <span class="en-text">A website is not just a digital brochure; it is your 24/7 global headquarters. LTX Web delivers high-performance, flawlessly designed websites tailored to represent your brand professionally while driving conversions and engaging users.</span>
+            <span class="ar-text">الموقع الإلكتروني ليس مجرد كتيب رقمي؛ بل هو مقرك العالمي الذي يعمل على مدار الساعة. توفر LTX Web مواقع ويب عالية الأداء ومصممة بشكل لا تشوبه شائبة ومصممة لتمثيل علامتك التجارية باحترافية مع زيادة المبيعات وجذب المستخدمين.</span>
+        </p>
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">What's Included:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">ماذا تشمل الباقة:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Corporate Websites</span><span class="ar-text">مواقع الشركات المؤسسية</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">High-converting Landing Pages</span><span class="ar-text">صفحات هبوط عالية التحويل</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Restaurant & Clinic Websites</span><span class="ar-text">مواقع المطاعم والعيادات</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Booking & Service Websites</span><span class="ar-text">مواقع الحجز والخدمات</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-primary"></i> <span class="en-text">Product Showcase Websites</span><span class="ar-text">مواقع عرض المنتجات</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">Key Features:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">الميزات الأساسية:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-star text-yellow-500"></i> <span class="en-text">Perfect Bilingual Setup (AR/EN)</span><span class="ar-text">إعداد ثنائي اللغة مثالي (عربي/إنجليزي)</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-star text-yellow-500"></i> <span class="en-text">WhatsApp Integration</span><span class="ar-text">ربط مباشر مع واتساب</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-star text-yellow-500"></i> <span class="en-text">Fast Loading Speeds</span><span class="ar-text">سرعة تحميل فائقة</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-star text-yellow-500"></i> <span class="en-text">SEO Ready Architecture</span><span class="ar-text">بنية مهيأة لمحركات البحث SEO</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="service-data-system" class="hidden">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="p-4 bg-accent/10 rounded-2xl text-accent text-4xl"><i class="ph ph-kanban"></i></div>
+            <div>
+                <h2 class="text-3xl font-bold">LTX System</h2>
+                <p class="text-gray-400 en-text">Internal Management & Dashboards</p>
+                <p class="text-gray-400 ar-text">أنظمة الإدارة الداخلية ولوحات التحكم</p>
+            </div>
+        </div>
+        <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+            <span class="en-text">Replace chaotic spreadsheets with custom-built management systems. LTX System is designed to centralize your data, track operations, manage clients, and streamline your entire business workflow through secure, modern admin dashboards.</span>
+            <span class="ar-text">استبدل جداول البيانات الفوضوية بأنظمة إدارة مخصصة. تم تصميم LTX System لمركزية بياناتك، وتتبع العمليات، وإدارة العملاء، وتبسيط سير عملك بالكامل من خلال لوحات تحكم إدارية حديثة وآمنة.</span>
+        </p>
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">System Categories:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">فئات الأنظمة:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Admin Dashboards</span><span class="ar-text">لوحات تحكم للإدارة العليا</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">CRM Systems (Customer Mgmt)</span><span class="ar-text">أنظمة إدارة علاقات العملاء (CRM)</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Order Management Systems</span><span class="ar-text">أنظمة إدارة الطلبات</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Internal Workflow Systems</span><span class="ar-text">أنظمة سير العمل الداخلية</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-accent"></i> <span class="en-text">Booking Management Platforms</span><span class="ar-text">منصات إدارة الحجوزات المتقدمة</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">Business Outcomes:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">النتائج على الأعمال:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-trend-up text-green-500"></i> <span class="en-text">Zero data loss or human errors</span><span class="ar-text">صفر فقدان للبيانات أو أخطاء بشرية</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-trend-up text-green-500"></i> <span class="en-text">Real-time reporting & analytics</span><span class="ar-text">تقارير وتحليلات لحظية</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-trend-up text-green-500"></i> <span class="en-text">Multi-role secure user access</span><span class="ar-text">وصول آمن بصلاحيات متعددة للموظفين</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="service-data-app" class="hidden">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="p-4 bg-secondary/10 rounded-2xl text-secondary text-4xl"><i class="ph ph-device-mobile-camera"></i></div>
+            <div>
+                <h2 class="text-3xl font-bold">LTX App</h2>
+                <p class="text-gray-400 en-text">Mobile & Web Application Development</p>
+                <p class="text-gray-400 ar-text">تطوير تطبيقات الجوال والويب</p>
+            </div>
+        </div>
+        <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+            <span class="en-text">Launch your own digital product. We engineer fast, scalable, and beautifully designed applications that provide seamless experiences for your customers, whether on mobile devices or through the browser.</span>
+            <span class="ar-text">أطلق منتجك الرقمي الخاص. نحن نهندس تطبيقات سريعة، قابلة للتوسع، ومصممة بأناقة لتوفر تجارب سلسة لعملائك، سواء على أجهزة الهاتف المحمول أو من خلال المتصفح.</span>
+        </p>
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">App Types:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">أنواع التطبيقات:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Web App Solutions (PWA)</span><span class="ar-text">تطبيقات الويب المتقدمة (PWA)</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Mobile Apps (iOS & Android)</span><span class="ar-text">تطبيقات الهواتف (آيفون وأندرويد)</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Customer-facing Apps</span><span class="ar-text">تطبيقات موجهة لخدمة العملاء</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-secondary"></i> <span class="en-text">Internal Operational Apps</span><span class="ar-text">تطبيقات تشغيلية لفرق العمل الميداني</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">Product Scalability:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">قابلية التوسع:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-lightning text-yellow-500"></i> <span class="en-text">Lightweight architecture</span><span class="ar-text">هيكلية برمجية خفيفة وسريعة</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-lightning text-yellow-500"></i> <span class="en-text">Modern UI/UX interfaces</span><span class="ar-text">واجهات مستخدم (UI/UX) عصرية</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-lightning text-yellow-500"></i> <span class="en-text">Cloud-ready deployments</span><span class="ar-text">مهيأة للعمل على السيرفرات السحابية</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="service-data-ai" class="hidden">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="p-4 bg-purple-400/10 rounded-2xl text-purple-400 text-4xl"><i class="ph ph-brain"></i></div>
+            <div>
+                <h2 class="text-3xl font-bold">LTX AI</h2>
+                <p class="text-gray-400 en-text">Artificial Intelligence Integrations</p>
+                <p class="text-gray-400 ar-text">حلول دمج الذكاء الاصطناعي</p>
+            </div>
+        </div>
+        <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+            <span class="en-text">Don't let your team get bogged down by repetitive tasks. LTX AI brings custom trained AI models to your business, answering customer queries, automating WhatsApp conversations, and searching internal company documents instantly.</span>
+            <span class="ar-text">لا تدع فريقك يغرق في المهام المتكررة. تجلب LTX AI نماذج ذكاء اصطناعي مدربة خصيصاً لعملك، لترد على استفسارات العملاء، وتؤتمت محادثات واتساب، وتبحث في مستندات الشركة الداخلية في ثوانٍ.</span>
+        </p>
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">AI Categories:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">فئات الذكاء الاصطناعي:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">Website AI Assistants</span><span class="ar-text">مساعد ذكي مدمج في الموقع</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">WhatsApp Automation Bots</span><span class="ar-text">روبوتات أتمتة عبر واتساب</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">Internal Knowledge Assistants (RAG)</span><span class="ar-text">مساعد معرفة داخلي للموظفين (RAG)</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-purple-400"></i> <span class="en-text">Smart FAQ Bots</span><span class="ar-text">روبوتات الإجابة على الأسئلة الشائعة</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-white en-text">Efficiency Gains:</h3>
+                <h3 class="text-xl font-bold mb-4 text-white ar-text">مكاسب الكفاءة:</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-clock text-blue-400"></i> <span class="en-text">24/7 instant customer support</span><span class="ar-text">دعم عملاء فوري على مدار الساعة 24/7</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-clock text-blue-400"></i> <span class="en-text">Reduce manual repetitive tasks by 80%</span><span class="ar-text">تقليل المهام اليدوية المتكررة بنسبة 80%</span></li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-clock text-blue-400"></i> <span class="en-text">Scale support without hiring more staff</span><span class="ar-text">توسيع نطاق الدعم دون توظيف المزيد من الموظفين</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Language State
+        let currentLang = 'en';
+
+        // Toggle Language Function
+        function toggleLang() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            
+            // Update Body Class & Dir
+            document.body.className = `lang-${currentLang} relative antialiased transition-colors duration-300`;
+            document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Adjust specific UI elements if needed based on lang
+            // (Handled mostly by CSS classes .en-text and .ar-text)
+        }
+
+        // Navigation (SPA Routing)
+        function navigate(viewId, payload = null) {
+            // Hide all views
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => {
+                view.classList.remove('active');
+                setTimeout(() => view.style.display = 'none', 300); // fade out effect sync
+            });
+
+            // Show target view
+            const targetView = document.getElementById('view-' + viewId);
+            setTimeout(() => {
+                targetView.style.display = 'block';
+                // slight delay to ensure display:block applies before opacity transition
+                setTimeout(() => targetView.classList.add('active'), 50); 
+            }, 300);
+
+            // Handle specific logic for Service Details
+            if (viewId === 'service-details' && payload) {
+                const dataElement = document.getElementById('service-data-' + payload);
+                const container = document.getElementById('service-detail-content');
+                if (dataElement && container) {
+                    container.innerHTML = dataElement.innerHTML;
+                    
+                    // Pre-select the correct radio button if they go to "Start Project" from here
+                    // Optional enhancement.
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            // Inject global CTA into Home view dynamically to save space in HTML
+            if (viewId === 'home') {
+                const ctaTemplate = document.getElementById('global-cta-template').innerHTML;
+                document.getElementById('cta-section').innerHTML = ctaTemplate;
+            } else {
+                document.getElementById('cta-section').innerHTML = ''; // clear when not on home
+            }
+        }
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+                nav.style.background = 'rgba(10, 15, 26, 0.95)';
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.style.background = 'rgba(10, 15, 26, 0.8)';
+            }
+        });
+
+        // Initialize Home on load
+        document.addEventListener('DOMContentLoaded', () => {
+            navigate('home');
+        });
+    </script>
+</body>
+</html>
